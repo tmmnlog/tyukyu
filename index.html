@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHUKYU | 愛知県◯市の草野球チーム</title>
+    <meta name="description" content="愛知県◯市で活動中の草野球チーム「チュウキュウ」。初心者大歓迎、ユニフォーム貸与あり。週末は童心に帰って野球を楽しみませんか？">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0F172A', // メイン：信頼のネイビー
+                            gold: '#C5A059', // アクセント：品格のゴールド
+                            gray: '#F8FAFC', // ベース：清潔なグレー
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        english: ['"Oswald"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        // 背景画像が読み込めない場合でも文字が読めるよう、グラデーションを強化
+                        'hero-pattern': "linear-gradient(to bottom, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.5)), url('https://images.unsplash.com/photo-1529762145391-49666c2db596?q=80&w=2070&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .text-shadow-lg {
+            text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        
+        /* Animation Utilities */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+
+        /* Smooth Hover */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-menu.hidden-menu {
+            transform: translateX(100%);
+        }
+        #mobile-menu.visible-menu {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-brand-gray antialiased selection:bg-brand-navy selection:text-white">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <span class="text-3xl font-english font-bold text-brand-navy tracking-tighter group-hover:opacity-80 transition-opacity">
+                            CHUKYU
+                        </span>
+                        <span class="hidden sm:block text-xs font-bold text-brand-gold tracking-widest mt-2">EST.2024</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-bold text-slate-600 hover:text-brand-navy transition-colors tracking-wider">ABOUT</a>
+                    <a href="#features" class="text-sm font-bold text-slate-600 hover:text-brand-navy transition-colors tracking-wider">FEATURES</a>
+                    <a href="#gallery" class="text-sm font-bold text-slate-600 hover:text-brand-navy transition-colors tracking-wider">GALLERY</a>
+                    <a href="#contact" class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-bold rounded-full text-white bg-brand-navy hover:bg-slate-800 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        <i class="fab fa-instagram mr-2"></i> 体験・入団へ
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-brand-navy hover:text-brand-gold focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-white hidden-menu md:hidden flex flex-col pt-24 px-8">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-brand-navy p-2">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+        <div class="flex flex-col space-y-8 text-center">
+            <a href="#about" class="mobile-link text-2xl font-bold text-brand-navy">ABOUT</a>
+            <a href="#features" class="mobile-link text-2xl font-bold text-brand-navy">FEATURES</a>
+            <a href="#gallery" class="mobile-link text-2xl font-bold text-brand-navy">GALLERY</a>
+            <a href="#contact" class="mobile-link inline-block w-full py-4 text-lg font-bold rounded-lg text-white bg-brand-navy">
+                <i class="fab fa-instagram mr-2"></i> 体験・入団へ
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <!-- bg-brand-navy を追加して画像読み込み失敗時も背景色を確保 -->
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center bg-brand-navy bg-hero-pattern bg-cover bg-center bg-fixed bg-no-repeat overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/30 via-transparent to-brand-navy/90"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <span class="inline-block py-1 px-3 mb-6 border border-white/30 rounded-full bg-brand-navy/40 backdrop-blur-sm text-white text-xs md:text-sm font-bold tracking-widest uppercase fade-in-up">
+                AMATEUR BASEBALL TEAM
+            </span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 leading-tight tracking-tight font-sans fade-in-up stagger-1 text-shadow-lg">
+                週末は、<br class="md:hidden" />童心に帰ろう。
+            </h1>
+            <p class="text-lg md:text-2xl text-slate-200 mb-10 font-bold tracking-wide fade-in-up stagger-2 text-shadow">
+                愛知県◯市で活動中。<br class="sm:hidden"/>初心者大歓迎の草野球チーム「チュウキュウ」
+            </p>
+            <div class="fade-in-up stagger-3">
+                <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold rounded-full text-brand-navy bg-white hover:bg-brand-gold hover:text-white transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(197,160,89,0.5)] transform hover:-translate-y-1">
+                    <i class="fab fa-instagram mr-2"></i> Instagramで体験を申し込む
+                </a>
+                <p class="mt-4 text-white/60 text-xs md:text-sm font-medium">※未経験者も大歓迎です</p>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white/50 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative fade-in-up">
+                    <div class="absolute -top-4 -left-4 w-full h-full border-4 border-brand-gold rounded-lg transform translate-x-4 translate-y-4"></div>
+                    <!-- onerrorハンドラを追加 -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1595210329266-993d0d880572?q=80&w=1600&auto=format&fit=crop" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f172a/ffffff?text=Baseball+Image';"
+                        alt="野球を楽しむ選手" 
+                        class="relative rounded-lg shadow-2xl w-full h-auto object-cover aspect-[4/3] grayscale hover:grayscale-0 transition-all duration-700"
+                    >
+                </div>
+
+                <!-- Text Side -->
+                <div class="fade-in-up stagger-1">
+                    <h2 class="text-sm font-english font-bold text-brand-gold uppercase tracking-widest mb-2">Who We Are</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-brand-navy mb-8 leading-relaxed">
+                        楽しむことが、<br>一番のファインプレー。
+                    </h3>
+                    <p class="text-slate-600 leading-loose mb-6 text-justify">
+                        「チュウキュウ」は、愛知県◯市を拠点に活動する草野球チームです。
+                        私たちのモットーは、勝敗よりも「全員が主役になって楽しむ」こと。
+                    </p>
+                    <p class="text-slate-600 leading-loose mb-8 text-justify">
+                        エラーも三振も、ここでは笑い話。
+                        仕事や家庭を離れて、ただの野球少年に戻れる場所。
+                        未経験者も、運動不足の方も、家族連れも大歓迎です。
+                        一緒に白球を追いかけませんか？
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="h-px w-12 bg-brand-navy"></div>
+                        <span class="font-english font-bold text-brand-navy">TEAM CHUKYU</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-brand-gray border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <h2 class="text-sm font-english font-bold text-brand-gold uppercase tracking-widest mb-2">Our Features</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-navy">チュウキュウの3つの特徴</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 01 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 fade-in-up hover-lift border-t-4 border-brand-navy">
+                    <div class="w-16 h-16 bg-brand-navy/10 rounded-full flex items-center justify-center mb-6 text-brand-navy mx-auto">
+                        <i class="fas fa-hand-holding-heart text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-4 text-center">初心者も大歓迎</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm text-center">
+                        「久しぶりに体を動かしたい」「キャッチボールから始めたい」でOK。ミスしてもドンマイと笑い合える、温かい雰囲気が自慢です。
+                    </p>
+                </div>
+
+                <!-- Feature 02 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 fade-in-up stagger-1 hover-lift border-t-4 border-brand-gold">
+                    <div class="w-16 h-16 bg-brand-gold/10 rounded-full flex items-center justify-center mb-6 text-brand-gold mx-auto">
+                        <i class="fas fa-tshirt text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-4 text-center">ユニフォーム用意あり</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm text-center">
+                        入団時の高い初期費用は不要です。ユニフォームはチームで用意しているため、グローブひとつあればすぐに試合に参加できます。
+                    </p>
+                </div>
+
+                <!-- Feature 03 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 fade-in-up stagger-2 hover-lift border-t-4 border-brand-navy">
+                    <div class="w-16 h-16 bg-brand-navy/10 rounded-full flex items-center justify-center mb-6 text-brand-navy mx-auto">
+                        <i class="fas fa-yen-sign text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-4 text-center">リーズナブルな会費</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm text-center">
+                        年会費は6,000円。グラウンド代や道具代として大切に使わせていただきます。無理なく長く続けられる環境を整えています。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="py-20 bg-brand-navy text-white relative overflow-hidden">
+        <!-- 外部テクスチャURL -->
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-12 fade-in-up">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-2xl font-bold mb-6 border-b border-brand-gold inline-block pb-2">活動詳細</h3>
+                        <dl class="space-y-4">
+                            <div class="flex flex-col md:flex-row md:items-center">
+                                <dt class="w-32 font-bold text-brand-gold"><i class="fas fa-map-marker-alt mr-2"></i>活動エリア</dt>
+                                <dd>愛知県◯市内のグラウンド（詳細はお問い合わせ時に）</dd>
+                            </div>
+                            <div class="flex flex-col md:flex-row md:items-center">
+                                <dt class="w-32 font-bold text-brand-gold"><i class="fas fa-calendar-alt mr-2"></i>活動ペース</dt>
+                                <dd>週末メイン（月2〜3回程度）</dd>
+                            </div>
+                            <div class="flex flex-col md:flex-row md:items-center">
+                                <dt class="w-32 font-bold text-brand-gold"><i class="fas fa-users mr-2"></i>構成メンバー</dt>
+                                <dd>20代〜40代中心 / 未経験者・経験者半々</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div class="flex-shrink-0 text-center bg-white/10 p-6 rounded-lg border border-white/20">
+                        <p class="text-sm mb-2">年会費</p>
+                        <p class="text-4xl font-english font-bold text-brand-gold">6,000<span class="text-lg text-white ml-1">YEN</span></p>
+                        <p class="text-xs mt-2 opacity-70">入団金なし / スポーツ保険別途</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in-up">
+                <h2 class="text-sm font-english font-bold text-brand-gold uppercase tracking-widest mb-2">Gallery</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-brand-navy">チームの活動風景</h3>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                <!-- Gallery Item 1 -->
+                <div class="col-span-2 md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-lg fade-in-up">
+                    <img 
+                        src="https://images.unsplash.com/photo-1531818298717-5789f268df5c?q=80&w=1600&auto=format&fit=crop" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x800/0f172a/ffffff?text=Gallery+1';"
+                        alt="グラウンド" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-white font-bold tracking-widest">TEAM WORK</span>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="col-span-1 md:row-span-1 relative group overflow-hidden rounded-lg fade-in-up stagger-1">
+                    <img 
+                        src="https://images.unsplash.com/photo-1516731537599-44e217592aa1?q=80&w=800&auto=format&fit=crop" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/ffffff?text=Gallery+2';"
+                        alt="キャッチボール" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="col-span-1 md:row-span-1 relative group overflow-hidden rounded-lg fade-in-up stagger-2">
+                    <img 
+                        src="https://images.unsplash.com/photo-1593341646261-002772591605?q=80&w=800&auto=format&fit=crop" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/ffffff?text=Gallery+3';"
+                        alt="道具" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="col-span-1 md:row-span-1 relative group overflow-hidden rounded-lg fade-in-up stagger-3">
+                    <img 
+                        src="https://images.unsplash.com/photo-1473219460010-48283995f560?q=80&w=800&auto=format&fit=crop" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/ffffff?text=Gallery+4';"
+                        alt="バッティング" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="col-span-1 md:row-span-1 relative group overflow-hidden rounded-lg fade-in-up stagger-1">
+                    <img 
+                        src="https://images.unsplash.com/photo-1587280501635-68a6e82cd7fd?q=80&w=800&auto=format&fit=crop" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/ffffff?text=Gallery+5';"
+                        alt="ボール" 
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    >
+                </div>
+            </div>
+            
+            <p class="text-center text-xs text-slate-400 mt-4">※画像はイメージです</p>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer id="contact" class="bg-brand-navy text-white pt-24 pb-12 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-navy via-brand-gold to-brand-navy"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight tracking-tight">
+                さあ、<br>グラウンドで会おう。
+            </h2>
+            <p class="text-slate-300 mb-10 text-lg leading-relaxed">
+                まずは一度、練習を覗きにきませんか？<br>
+                体験参加の申し込みや、ちょっとした質問も<br class="md:hidden">InstagramのDMでお気軽にどうぞ。
+            </p>
+            
+            <div class="mb-16">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center px-8 py-5 text-lg font-bold rounded-full text-brand-navy bg-white hover:bg-brand-gold hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                    <i class="fab fa-instagram text-2xl mr-3 group-hover:text-white transition-colors text-pink-600"></i>
+                    <span>InstagramでDMを送る</span>
+                </a>
+            </div>
+            
+            <!-- Footer Links -->
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-sm font-medium text-slate-400 mb-12 border-t border-white/10 pt-12">
+                <a href="#about" class="hover:text-brand-gold transition-colors">チームについて</a>
+                <a href="#features" class="hover:text-brand-gold transition-colors">特徴</a>
+                <a href="#gallery" class="hover:text-brand-gold transition-colors">ギャラリー</a>
+                <span>活動場所：愛知県◯市</span>
+            </div>
+
+            <p class="text-xs text-slate-500 font-english tracking-widest">
+                &copy; 2024 CHUKYU Baseball Team. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden-menu');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden-menu');
+                    mobileMenu.classList.add('visible-menu');
+                    document.body.style.overflow = 'hidden'; // Scroll lock
+                } else {
+                    mobileMenu.classList.add('hidden-menu');
+                    mobileMenu.classList.remove('visible-menu');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // Scroll Animation (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Once animation
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Smooth Scroll for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
